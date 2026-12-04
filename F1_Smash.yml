@@ -1,0 +1,155 @@
+opencollection: 1.0.0
+info:
+  name: F1_Smash
+config:
+  proxy:
+    inherit: true
+    config:
+      protocol: http
+      hostname: ''
+      port: ''
+      auth:
+        username: ''
+        password: ''
+      bypassProxy: ''
+  environments:
+    - name: F1_Smash
+      variables: []
+items:
+  - info:
+      name: Ajout-perso-F1
+      type: http
+      seq: 1
+    http:
+      method: POST
+      url: http://localhost:8086/characters
+      body:
+        type: json
+        data: |-
+          {
+            "category": "F1",
+            "name": "Charles Leclerc",
+            "licence_team": "Ferrari",
+            "age": 28,
+            "description": "Pilote de Formule 1"
+          }
+      auth:
+        type: bearer
+        token: eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiYXNlU3ByaW5nQm9vdCIsInN1YiI6ImFkbWluIiwiZXhwIjoxNzk2Mzk2NTU3LCJpYXQiOjE3OTYzOTI5NTcsImF1dGhvcml0aWVzIjpbIlJPTEVfQURNSU4iLCJGQUNUT1JfUEFTU1dPUkQiXX0.CqH3u7MG373ufNxHbH-LLRsqx59-JXiZ1leEb6MnXzg
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: Ajout-perso-smash
+      type: http
+      seq: 2
+    http:
+      method: POST
+      url: http://localhost:8086/characters
+      body:
+        type: json
+        data: |-
+          {
+            "category": "Smash",
+            "name": "Mario",
+            "licence_team": "Nintendo",
+            "age": 40,
+            "description": "Personnage de Super Smash Bros."
+          }
+      auth:
+        type: bearer
+        token: eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiYXNlU3ByaW5nQm9vdCIsInN1YiI6ImFkbWluIiwiZXhwIjoxNzk2Mzk2NTU3LCJpYXQiOjE3OTYzOTI5NTcsImF1dGhvcml0aWVzIjpbIlJPTEVfQURNSU4iLCJGQUNUT1JfUEFTU1dPUkQiXX0.CqH3u7MG373ufNxHbH-LLRsqx59-JXiZ1leEb6MnXzg
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: Récupérer-tous-personnages
+      type: http
+      seq: 3
+    http:
+      method: GET
+      url: http://localhost:8086/characters
+      headers:
+        - name: Authorization
+          value: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiYXNlU3ByaW5nQm9vdCIsInN1YiI6ImFkbWluIiwiZXhwIjoxNzk2Mzk2NTU3LCJpYXQiOjE3OTYzOTI5NTcsImF1dGhvcml0aWVzIjpbIlJPTEVfQURNSU4iLCJGQUNUT1JfUEFTU1dPUkQiXX0.CqH3u7MG373ufNxHbH-LLRsqx59-JXiZ1leEb6MnXzg
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: recupérer id 1
+      type: http
+      seq: 4
+    http:
+      method: GET
+      url: http://localhost:8086/characters/2
+      headers:
+        - name: Authorization
+          value: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiYXNlU3ByaW5nQm9vdCIsInN1YiI6ImFkbWluIiwiZXhwIjoxNzk2Mzk2NTU3LCJpYXQiOjE3OTYzOTI5NTcsImF1dGhvcml0aWVzIjpbIlJPTEVfQURNSU4iLCJGQUNUT1JfUEFTU1dPUkQiXX0.CqH3u7MG373ufNxHbH-LLRsqx59-JXiZ1leEb6MnXzg
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: Créer une voiture liée à un personnage
+      type: http
+      seq: 6
+    http:
+      method: GET
+      url: http://localhost:8086/cars/1
+      headers:
+        - name: Authorization
+          value: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiYXNlU3ByaW5nQm9vdCIsInN1YiI6ImFkbWluIiwiZXhwIjoxNzk2Mzk2NTU3LCJpYXQiOjE3OTYzOTI5NTcsImF1dGhvcml0aWVzIjpbIlJPTEVfQURNSU4iLCJGQUNUT1JfUEFTU1dPUkQiXX0.CqH3u7MG373ufNxHbH-LLRsqx59-JXiZ1leEb6MnXzg
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+  - info:
+      name: modifier description mario
+      type: http
+      seq: 5
+    http:
+      method: PUT
+      url: http://localhost:8086/characters/Mario
+      headers:
+        - name: Authorization
+          value: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJiYXNlU3ByaW5nQm9vdCIsInN1YiI6ImFkbWluIiwiZXhwIjoxNzk2Mzk2NTU3LCJpYXQiOjE3OTYzOTI5NTcsImF1dGhvcml0aWVzIjpbIlJPTEVfQURNSU4iLCJGQUNUT1JfUEFTU1dPUkQiXX0.CqH3u7MG373ufNxHbH-LLRsqx59-JXiZ1leEb6MnXzg
+      body:
+        type: json
+        data: |-
+          {
+            "category": "hero",
+            "name": "Mario",
+            "licence_team": "Nintendo",
+            "age": 40,
+            "description": "Plombier et héros du Royaume Champignon"
+          }
+      auth: inherit
+    settings:
+      encodeUrl: true
+      timeout: 0
+      followRedirects: true
+      maxRedirects: 5
+      forwardAuthorizationHeader: false
+bundled: true
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git
+    exportedAt: '2026-12-04T14:37:00.273Z'
+    exportedUsing: Bruno
