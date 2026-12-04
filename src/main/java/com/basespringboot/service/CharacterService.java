@@ -7,6 +7,8 @@ import lombok.AllArgsConstructor;
 
 import com.basespringboot.entity.CharacterEntity;
 import com.basespringboot.dto.CharacterRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 @Service
@@ -28,6 +30,12 @@ public class CharacterService {
 
     public List<CharacterEntity> getAllCharacters() {
         return characterRepository.findAll();
+    }
+
+    public CharacterEntity getCharacter(Integer id) {
+        return characterRepository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "Character not found: " + id));
     }
 
     public CharacterEntity update(String name, CharacterRequest dto) {

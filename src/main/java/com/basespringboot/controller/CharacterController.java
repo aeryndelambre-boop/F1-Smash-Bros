@@ -33,6 +33,11 @@ public class CharacterController {
         return characterService.getAllCharacters();
     }
 
+    @GetMapping("/{id}")
+    public CharacterEntity getCharacter(@PathVariable Integer id) {
+        return characterService.getCharacter(id);
+    }
+    
     @PutMapping("/{name}")
     public CharacterEntity update(
             @PathVariable String name,
