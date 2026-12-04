@@ -9,19 +9,20 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.basespringboot.service.CharacterService;
+
+import lombok.RequiredArgsConstructor;
+
 import com.basespringboot.entity.CharacterEntity;
 import com.basespringboot.dto.CharacterRequest;
 import java.util.List;
 
 @RestController
 @RequestMapping("/characters")
+@RequiredArgsConstructor 
+
 public class CharacterController {
 
     private final CharacterService characterService;
-
-    public CharacterController(CharacterService characterService) {
-        this.characterService = characterService;
-    }
 
     @PostMapping
     public CharacterEntity add(@RequestBody CharacterRequest dto) {

@@ -4,6 +4,8 @@ import com.basespringboot.dto.CarsRequest;
 import com.basespringboot.dto.CarsResponse;
 import com.basespringboot.service.CarsService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,13 +19,12 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/cars")
+@RequiredArgsConstructor 
+
 public class CarsController {
 
     private final CarsService carsService;
 
-    public CarsController(CarsService carsService) {
-        this.carsService = carsService;
-    }
 
     @PostMapping
     public CarsResponse add(@Valid @RequestBody CarsRequest request) {
